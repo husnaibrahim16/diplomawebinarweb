@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminar Pembangunan Web | Edisi Diploma 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald (Tajuk Poster) & Plus Jakarta Sans (Teks Jelas & Mesra Bacaan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Pemboleh ubah warna Reka Bentuk A */
+        :root {
+            --teal-utama: #0A6860;
+            --teal-gelap: #074c46;
+            --kuning-utama: #F8D43C;
+            --oren-bata: #E05130;
+            --oren-hover: #c94425;
+            --hitam-pekat: #111111;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--kuning-utama);
+            color: var(--hitam-pekat);
+        }
+
+        .font-poster {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* Gaya Kad Neo-Brutalist */
+        .kad-brutal {
+            background-color: #ffffff;
+            border: 3px solid var(--hitam-pekat);
+            box-shadow: 4px 4px 0px 0px var(--hitam-pekat);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-brutal {
+            border: 3px solid var(--hitam-pekat);
+            box-shadow: 4px 4px 0px 0px var(--hitam-pekat);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+        }
+
+        .btn-brutal:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px 0px var(--hitam-pekat);
+        }
+
+        .btn-brutal:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px 0px var(--hitam-pekat);
+        }
+
+        .btn-penapis-aktif {
+            background-color: var(--hitam-pekat) !important;
+            color: var(--kuning-utama) !important;
+        }
+
+        /* Animasi halus untuk akordion dan toast */
+        .detail-panel {
+            transition: max-height 0.28s ease, opacity 0.25s ease;
+            overflow: hidden;
+        }
+
+        #toast {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-0">
+
+    <!-- ====================================================== -->
+    <!-- BAR NAVIGASI ATAS (MELEKAT / STICKY)                   -->
+    <!-- ====================================================== -->
+    <nav class="sticky top-0 z-40 bg-[#0A6860] border-b-[3px] border-[#111111] px-4 py-3">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+            <!-- Logo Ringkas -->
+            <a href="#atas" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-lg bg-[#F8D43C] border-2 border-[#111111] flex items-center justify-center font-poster font-bold text-[#111111] text-lg shadow-[2px_2px_0_#111]">
+                    &lt;/&gt;
+                </div>
+                <span class="font-poster text-white text-xl tracking-wide uppercase hidden sm:inline">
+                    WebDip<span class="text-[#F8D43C]">2026</span>
+                </span>
+            </a>
+
+            <!-- Pautan Navigasi Desktop -->
+            <div class="hidden md:flex items-center gap-6 text-white font-semibold text-sm">
+                <a href="#atur-cara" class="hover:text-[#F8D43C] transition-colors">Atur Cara</a>
+                <a href="#penceramah" class="hover:text-[#F8D43C] transition-colors">Penceramah</a>
+                <a href="#lokasi" class="hover:text-[#F8D43C] transition-colors">Tempat &amp; Pautan</a>
+            </div>
+
+            <!-- Butang Daftar & Semak Tiket -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="btnSemakTiketNav" onclick="bukaTiketTersimpan()" class="hidden px-3 py-2 text-xs font-bold bg-[#F8D43C] text-[#111111] rounded-lg border-2 border-[#111111] shadow-[2px_2px_0_#111] hover:bg-yellow-300 cursor-pointer">
+                    Tiket Saya
+                </button>
+                <button type="button" onclick="bukaModalDaftar()" class="px-4 py-2 text-xs sm:text-sm font-extrabold bg-[#E05130] hover:bg-[#c94425] text-white rounded-xl btn-brutal cursor-pointer">
+                    Daftar seminar
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ====================================================== -->
+    <!-- BAHAGIAN HERO (HIJAU ZAMRUD / TEAL GELAP #0A6860)      -->
+    <!-- ====================================================== -->
+    <header id="atas" class="bg-[#0A6860] border-b-4 border-[#111111] px-4 pt-8 pb-16 sm:pt-12 sm:pb-20 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Lajur Kiri: Teks Utama -->
+            <div class="lg:col-span-7 text-left">
+                <span class="inline-block bg-[#111111] text-[#F8D43C] text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-4 tracking-wide">
+                    Edisi Diploma 2026
+                </span>
+                <h1 class="font-poster text-white text-5xl sm:text-6xl lg:text-7xl font-bold uppercase leading-[0.98] tracking-tight mb-4">
+                    SEMINAR<br>PEMBANGUNAN<br><span class="text-[#F8D43C]">WEB</span>
+                </h1>
+                <p class="text-white/95 text-base sm:text-lg font-medium max-w-xl leading-relaxed mb-7">
+                    Khas untuk Pelajar Diploma Teknologi Maklumat &amp; Sains Komputer. Kuasai asas binaan web moden, reka letak responsif dan persiapan projek akhir.
+                </p>
+
+                <!-- Butang Tindakan Hero -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="bukaModalDaftar()" class="bg-[#E05130] hover:bg-[#c94425] text-white font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-2xl btn-brutal cursor-pointer">
+                        Daftar seminar
+                    </button>
+                    <a href="#atur-cara" class="bg-white hover:bg-zinc-100 text-[#111111] font-bold text-base px-6 py-3.5 rounded-2xl btn-brutal inline-flex items-center gap-2">
+                        Lihat Atur Cara
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                            <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Lajur Kanan: Ilustrasi Flat Vector Tema Pembangunan Web -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                <svg viewBox="0 0 360 260" class="w-full max-w-[360px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi komputer riba dan tetingkap kod pembangunan web">
+                    <!-- Aksen Bulatan Kuning (inspirasi matahari poster) -->
+                    <circle cx="295" cy="56" r="34" fill="#F8D43C" stroke="#111111" stroke-width="4"/>
+                    <text x="295" y="63" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="22" fill="#111111">&lt;/&gt;</text>
+
+                    <!-- Tetingkap Pelayar Web Belakang -->
+                    <rect x="24" y="42" width="230" height="150" rx="14" fill="#074c46" stroke="#FFFFFF" stroke-width="4"/>
+                    <line x1="24" y1="70" x2="254" y2="70" stroke="#FFFFFF" stroke-width="4"/>
+                    <circle cx="44" cy="56" r="5" fill="#F8D43C"/>
+                    <circle cx="62" cy="56" r="5" fill="#E05130"/>
+                    <circle cx="80" cy="56" r="5" fill="#4ADE80"/>
+                    <!-- Baris Kod -->
+                    <rect x="44" y="90" width="84" height="10" rx="5" fill="#F8D43C"/>
+                    <rect x="138" y="90" width="52" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.75"/>
+                    <rect x="58" y="114" width="126" height="10" rx="5" fill="#4ADE80"/>
+                    <rect x="58" y="138" width="96" height="10" rx="5" fill="#F8D43C"/>
+                    <rect x="164" y="138" width="44" height="10" rx="5" fill="#E05130"/>
+                    <rect x="44" y="162" width="60" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.6"/>
+
+                    <!-- Kad Kecil Terapung: CSS -->
+                    <rect x="218" y="116" width="112" height="84" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+                    <rect x="234" y="132" width="42" height="16" rx="4" fill="#E05130"/>
+                    <text x="255" y="144" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10" fill="#FFFFFF">CSS3</text>
+                    <rect x="234" y="158" width="80" height="8" rx="4" fill="#111111"/>
+                    <rect x="234" y="174" width="56" height="8" rx="4" fill="#0A6860"/>
+
+                    <!-- Tapak Komputer Riba -->
+                    <path d="M12 222H348L334 242H26L12 222Z" fill="#111111"/>
+                    <rect x="135" y="222" width="90" height="7" rx="3" fill="#F8D43C"/>
+                    <!-- Pokok / Aksen Hijau Cerah (mengimbangi komposisi) -->
+                    <circle cx="52" cy="196" r="22" fill="#4ADE80" stroke="#111111" stroke-width="4"/>
+                    <rect x="49" y="206" width="6" height="16" fill="#111111"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- BAHAGIAN BADAN UTAMA (KUNING TERANG #F8D43C)           -->
+    <!-- ====================================================== -->
+    <main class="max-w-5xl w-full mx-auto px-4 flex-1">
+
+        <!-- 3 Kad Statistik Hitam Berteks Kuning -->
+        <section aria-label="Maklumat ringkas seminar" class="-mt-10 grid grid-cols-3 gap-2.5 sm:gap-5 mb-12 relative z-10">
+            <div class="bg-[#111111] rounded-2xl p-3 sm:p-5 text-center border-2 border-[#111111] shadow-[4px_4px_0_rgba(0,0,0,0.2)]">
+                <div class="text-white/75 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1">Tarikh</div>
+                <div class="font-poster text-[#F8D43C] text-2xl sm:text-4xl font-bold leading-none">Sabtu</div>
+                <div class="text-white text-[11px] sm:text-sm font-medium mt-1">16 Jan 2027</div>
+            </div>
+            <div class="bg-[#111111] rounded-2xl p-3 sm:p-5 text-center border-2 border-[#111111] shadow-[4px_4px_0_rgba(0,0,0,0.2)]">
+                <div class="text-white/75 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1">Masa</div>
+                <div class="font-poster text-[#F8D43C] text-2xl sm:text-4xl font-bold leading-none">8.30 Pagi</div>
+                <div class="text-white text-[11px] sm:text-sm font-medium mt-1">Daftar 8.00</div>
+            </div>
+            <div class="bg-[#111111] rounded-2xl p-3 sm:p-5 text-center border-2 border-[#111111] shadow-[4px_4px_0_rgba(0,0,0,0.2)]">
+                <div class="text-white/75 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-1">Tempoh</div>
+                <div class="font-poster text-[#F8D43C] text-2xl sm:text-4xl font-bold leading-none">1 Hari</div>
+                <div class="text-white text-[11px] sm:text-sm font-medium mt-1">E-Sijil Diberi</div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- SEKSYEN 1: ATUR CARA (DENGAN PENAPIS INTERAKTIF)       -->
+        <!-- ====================================================== -->
+        <section id="atur-cara" class="scroll-mt-24 mb-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-block bg-[#0A6860] text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+                        Jadual Penuh
+                    </span>
+                    <h2 class="font-poster text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#111111]">
+                        Atur Cara Seminar
+                    </h2>
+                </div>
+
+                <!-- Tab / Butang Penapis -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Tapis atur cara">
+                    <button type="button" onclick="tapisAturCara('semua', this)" class="btn-penapis btn-penapis-aktif px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white border-2 border-[#111111] cursor-pointer transition-colors">
+                        Semua
+                    </button>
+                    <button type="button" onclick="tapisAturCara('pagi', this)" class="btn-penapis px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white border-2 border-[#111111] hover:bg-zinc-100 cursor-pointer transition-colors">
+                        Pagi
+                    </button>
+                    <button type="button" onclick="tapisAturCara('petang', this)" class="btn-penapis px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white border-2 border-[#111111] hover:bg-zinc-100 cursor-pointer transition-colors">
+                        Petang
+                    </button>
+                    <button type="button" onclick="tapisAturCara('bengkel', this)" class="btn-penapis px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-white border-2 border-[#111111] hover:bg-zinc-100 cursor-pointer transition-colors">
+                        Bengkel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bekas Kad Atur Cara (Dijana oleh JS) -->
+            <div id="senaraiAturCara" class="space-y-4"></div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- SEKSYEN 2: BARISAN PENCERAMAH                          -->
+        <!-- ====================================================== -->
+        <section id="penceramah" class="scroll-mt-24 mb-16">
+            <div class="mb-6">
+                <span class="inline-block bg-[#E05130] text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+                    Pakar Industri &amp; Akademik
+                </span>
+                <h2 class="font-poster text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#111111]">
+                    Barisan Penceramah
+                </h2>
+            </div>
+
+            <div id="senaraiPenceramah" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Kad Penceramah Dijana oleh JS -->
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- SEKSYEN 3: TEMPAT & PAUTAN DALAM TALIAN                -->
+        <!-- ====================================================== -->
+        <section id="lokasi" class="scroll-mt-24 mb-16">
+            <div class="mb-6">
+                <span class="inline-block bg-[#111111] text-[#F8D43C] text-xs font-bold px-3 py-1 rounded-full mb-2">
+                    Kehadiran Hibrid
+                </span>
+                <h2 class="font-poster text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#111111]">
+                    Tempat &amp; Pautan Dalam Talian
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Kad 1: Bersemuka di Dewan -->
+                <div class="kad-brutal rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-[#0A6860] text-white border-2 border-[#111111] flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/>
+                                    <circle cx="12" cy="11" r="2.2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-[#0A6860]">Bersemuka</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-[#111111]">Dewan Kuliah Utama (DKU)</h3>
+                            </div>
+                        </div>
+                        <p id="teksAlamat" class="text-sm sm:text-base text-zinc-700 font-medium leading-relaxed bg-zinc-100 border-2 border-zinc-200 rounded-xl p-3.5">
+                            Blok B, Aras 1, Jabatan Teknologi Maklumat &amp; Komunikasi, Politeknik / Kolej Komuniti, 53100 Kuala Lumpur.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button type="button" onclick="salinTeks('Blok B, Aras 1, Jabatan Teknologi Maklumat & Komunikasi, 53100 Kuala Lumpur.', 'Alamat dewan berjaya disalin!')" class="flex-1 min-w-[140px] bg-white hover:bg-zinc-100 text-[#111111] font-bold text-sm py-2.5 px-4 rounded-xl btn-brutal cursor-pointer">
+                            Salin Alamat
+                        </button>
+                        <button type="button" onclick="paparPeta()" class="flex-1 min-w-[140px] bg-[#0A6860] hover:bg-[#074c46] text-white font-bold text-sm py-2.5 px-4 rounded-xl btn-brutal cursor-pointer">
+                            Lihat Peta
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kad 2: Dalam Talian -->
+                <div class="kad-brutal rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-[#E05130] text-white border-2 border-[#111111] flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <rect x="3" y="5" width="14" height="14" rx="2"/>
+                                    <path d="M17 10l4-2.5v9L17 14"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-[#E05130]">Dalam Talian (Live)</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-[#111111]">Google Meet / Zoom</h3>
+                            </div>
+                        </div>
+                        <div class="text-sm sm:text-base text-zinc-700 font-medium bg-zinc-100 border-2 border-zinc-200 rounded-xl p-3.5 space-y-1">
+                            <div>Pautan Sesi: <strong class="text-[#0A6860] break-all">https://meet.google.com/web-dip-2026</strong></div>
+                            <div class="text-xs text-zinc-600">Bilik maya dibuka seawal <strong>8.10 pagi</strong>. Sila guna nama penuh &amp; no. matrik.</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button type="button" onclick="salinTeks('https://meet.google.com/web-dip-2026', 'Pautan disalin!')" class="flex-1 min-w-[140px] bg-white hover:bg-zinc-100 text-[#111111] font-bold text-sm py-2.5 px-4 rounded-xl btn-brutal cursor-pointer">
+                            Salin Pautan
+                        </button>
+                        <button type="button" onclick="ujiAkses()" class="flex-1 min-w-[140px] bg-[#E05130] hover:bg-[#c94425] text-white font-bold text-sm py-2.5 px-4 rounded-xl btn-brutal cursor-pointer">
+                            Uji Akses
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seruan Tindakan Bawah (CTA) -->
+        <section class="bg-[#111111] rounded-3xl p-6 sm:p-10 text-center border-4 border-[#111111] shadow-[6px_6px_0_rgba(10,104,96,0.9)] mb-12">
+            <h2 class="font-poster text-[#F8D43C] text-3xl sm:text-4xl font-bold uppercase mb-3">
+                Sedia Bina Laman Web Pertama Anda?
+            </h2>
+            <p class="text-white/90 text-sm sm:text-base max-w-xl mx-auto mb-6">
+                Tempat bersemuka terhad kepada 150 pelajar terawal. Sarapan pagi, nota praktikal dan E-Sijil penyertaan disediakan.
+            </p>
+            <button type="button" onclick="bukaModalDaftar()" class="w-full sm:w-auto bg-[#E05130] hover:bg-[#c94425] text-white font-extrabold text-lg px-10 py-4 rounded-2xl border-[3px] border-white shadow-[4px_4px_0_#F8D43C] cursor-pointer transition-transform active:translate-y-1">
+                Daftar seminar
+            </button>
+        </section>
+    </main>
+
+    <!-- ====================================================== -->
+    <!-- FOOTER & BUTANG KEMBALI KE ATAS                        -->
+    <!-- ====================================================== -->
+    <footer class="bg-[#0A6860] border-t-4 border-[#111111] text-white py-6 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="text-sm font-medium text-white/90">
+                &copy; 2026 Seminar Pembangunan Web • Khas untuk Pelajar Diploma.
+            </div>
+            <button type="button" onclick="kembaliKeAtas()" class="inline-flex items-center gap-2 bg-[#F8D43C] text-[#111111] font-extrabold text-sm px-4 py-2 rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#111] hover:bg-yellow-300 cursor-pointer">
+                Kembali ke Atas
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 15l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Bar Navigasi Bawah Khusus Telefon Pintar -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#111111] border-t-[3px] border-[#F8D43C] px-2 py-2 grid grid-cols-4 gap-1 text-center">
+        <a href="#atur-cara" class="text-white hover:text-[#F8D43C] text-[11px] font-bold py-1.5 flex flex-col items-center gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            Atur Cara
+        </a>
+        <a href="#penceramah" class="text-white hover:text-[#F8D43C] text-[11px] font-bold py-1.5 flex flex-col items-center gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0" stroke-linecap="round"/></svg>
+            Penceramah
+        </a>
+        <a href="#lokasi" class="text-white hover:text-[#F8D43C] text-[11px] font-bold py-1.5 flex flex-col items-center gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+            Lokasi
+        </a>
+        <button type="button" onclick="bukaModalDaftar()" class="bg-[#E05130] text-white text-[11px] font-extrabold rounded-xl py-1.5 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+            Daftar
+        </button>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- MODAL 1: BORANG PENDAFTARAN & TIKET DIGITAL            -->
+    <!-- ====================================================== -->
+    <div id="modalDaftar" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 overflow-y-auto">
+        <div class="bg-[#F8D43C] border-4 border-[#111111] shadow-[8px_8px_0_#111] rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <!-- Header Modal -->
+            <div class="bg-[#0A6860] border-b-[3px] border-[#111111] px-5 py-4 flex items-center justify-between sticky top-0 z-10">
+                <div>
+                    <h3 class="font-poster text-white text-2xl uppercase tracking-wide">Pendaftaran Seminar</h3>
+                    <p class="text-xs text-[#F8D43C] font-semibold">Percuma untuk semua pelajar diploma</p>
+                </div>
+                <button type="button" onclick="tutupModal('modalDaftar')" aria-label="Tutup borang" class="w-9 h-9 rounded-full bg-white text-[#111111] border-2 border-[#111111] font-extrabold flex items-center justify-center hover:bg-zinc-200 cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Borang Input -->
+            <form id="borangDaftar" onsubmit="hantarPendaftaran(event)" class="p-5 space-y-4">
+                <div>
+                    <label for="namaPenuh" class="block text-sm font-bold mb-1">Nama Penuh <span class="text-[#E05130]">*</span></label>
+                    <input type="text" id="namaPenuh" required placeholder="Contoh: Muhammad Danial bin Azman" class="w-full px-3.5 py-2.5 bg-white border-[2.5px] border-[#111111] rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0A6860]">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="noMatrik" class="block text-sm font-bold mb-1">No. Matrik / ID Pelajar <span class="text-[#E05130]">*</span></label>
+                        <input type="text" id="noMatrik" required placeholder="Contoh: D202512345" class="w-full px-3.5 py-2.5 bg-white border-[2.5px] border-[#111111] rounded-xl text-sm font-medium uppercase focus:outline-none focus:ring-2 focus:ring-[#0A6860]">
+                    </div>
+                    <div>
+                        <label for="noTelefon" class="block text-sm font-bold mb-1">No. Telefon <span class="text-[#E05130]">*</span></label>
+                        <input type="tel" id="noTelefon" required placeholder="012-3456789" class="w-full px-3.5 py-2.5 bg-white border-[2.5px] border-[#111111] rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0A6860]">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="emel" class="block text-sm font-bold mb-1">Emel Pelajar <span class="text-[#E05130]">*</span></label>
+                    <input type="email" id="emel" required placeholder="danial@pelajar.edu.my" class="w-full px-3.5 py-2.5 bg-white border-[2.5px] border-[#111111] rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0A6860]">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold mb-1.5">Pilihan Kehadiran <span class="text-[#E05130]">*</span></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <label class="flex items-center gap-2.5 bg-white border-[2.5px] border-[#111111] rounded-xl p-3 cursor-pointer">
+                            <input type="radio" name="kehadiran" value="Bersemuka di Dewan" checked class="w-4 h-4 accent-[#0A6860]">
+                            <span class="text-sm font-bold">Bersemuka di Dewan</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 bg-white border-[2.5px] border-[#111111] rounded-xl p-3 cursor-pointer">
+                            <input type="radio" name="kehadiran" value="Dalam Talian" class="w-4 h-4 accent-[#E05130]">
+                            <span class="text-sm font-bold">Dalam Talian</span>
+                        </label>
+                    </div>
+                </div>
+
+                <label class="flex items-start gap-2.5 bg-white/80 border-2 border-[#111111] rounded-xl p-3 cursor-pointer">
+                    <input type="checkbox" id="pengesahan" required class="w-4 h-4 mt-0.5 accent-[#111111]">
+                    <span class="text-xs font-semibold leading-snug">Saya mengesahkan maklumat di atas adalah tepat dan bersetuju untuk menyertai seminar ini.</span>
+                </label>
+
+                <button type="submit" class="w-full bg-[#E05130] hover:bg-[#c94425] text-white font-extrabold text-base py-3.5 rounded-2xl btn-brutal cursor-pointer">
+                    Hantar &amp; Jana Tiket Digital
+                </button>
+            </form>
+
+            <!-- Paparan Resit / Tiket Digital (Tersembunyi sehingga dihantar) -->
+            <div id="paparanTiket" class="hidden p-5 space-y-4">
+                <div class="bg-white border-[3px] border-[#111111] rounded-2xl p-5 shadow-[4px_4px_0_#111] relative">
+                    <div class="flex items-center justify-between border-b-2 border-dashed border-zinc-300 pb-3 mb-4">
+                        <div>
+                            <span class="inline-block bg-[#0A6860] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">Disahkan</span>
+                            <h4 class="font-poster text-2xl text-[#111111] uppercase mt-1">Tiket Peserta</h4>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[10px] font-bold text-zinc-500 uppercase">No. Rujukan</div>
+                            <div id="tiketRujukan" class="font-poster text-xl text-[#E05130]">WEB-2026-0000</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between gap-2"><span class="text-zinc-500 font-medium">Nama:</span><span id="tiketNama" class="font-bold text-right"></span></div>
+                        <div class="flex justify-between gap-2"><span class="text-zinc-500 font-medium">No. Matrik:</span><span id="tiketMatrik" class="font-bold text-right uppercase"></span></div>
+                        <div class="flex justify-between gap-2"><span class="text-zinc-500 font-medium">Emel:</span><span id="tiketEmel" class="font-bold text-right break-all"></span></div>
+                        <div class="flex justify-between gap-2"><span class="text-zinc-500 font-medium">Telefon:</span><span id="tiketTelefon" class="font-bold text-right"></span></div>
+                        <div class="flex justify-between gap-2"><span class="text-zinc-500 font-medium">Kehadiran:</span><span id="tiketKehadiran" class="font-extrabold text-[#0A6860] text-right"></span></div>
+                        <div class="flex justify-between gap-2 border-t border-zinc-200 pt-2 mt-2"><span class="text-zinc-500 font-medium">Tarikh:</span><span class="font-bold text-right">Sabtu, 8.30 Pagi</span></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" onclick="muatTurunRingkasan()" class="bg-[#0A6860] hover:bg-[#074c46] text-white font-bold text-sm py-3 rounded-xl btn-brutal cursor-pointer">
+                        Muat Turun Ringkasan
+                    </button>
+                    <button type="button" onclick="tutupModal('modalDaftar')" class="bg-white hover:bg-zinc-100 text-[#111111] font-bold text-sm py-3 rounded-xl btn-brutal cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+                <button type="button" onclick="resetBorang()" class="w-full text-xs font-bold underline text-[#111111] py-1 cursor-pointer">
+                    Daftar peserta lain
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- MODAL 2: BIO PENCERAMAH                                -->
+    <!-- ====================================================== -->
+    <div id="modalBio" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+        <div class="bg-white border-4 border-[#111111] shadow-[8px_8px_0_#111] rounded-3xl w-full max-w-md overflow-hidden">
+            <div class="bg-[#0A6860] border-b-[3px] border-[#111111] p-5 flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div id="bioAvatar" class="w-14 h-14 rounded-2xl bg-[#F8D43C] border-2 border-[#111111] font-poster text-2xl font-bold text-[#111111] flex items-center justify-center shrink-0"></div>
+                    <div>
+                        <h3 id="bioNama" class="font-bold text-white text-lg leading-tight"></h3>
+                        <p id="bioJawatan" class="text-xs text-[#F8D43C] font-semibold mt-0.5"></p>
+                    </div>
+                </div>
+                <button type="button" onclick="tutupModal('modalBio')" aria-label="Tutup bio" class="w-8 h-8 rounded-full bg-white text-[#111111] border-2 border-[#111111] font-bold flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-zinc-500 mb-1">Ringkasan Profil</div>
+                    <p id="bioTeks" class="text-sm text-zinc-700 leading-relaxed font-medium"></p>
+                </div>
+                <div class="bg-[#F8D43C]/30 border-2 border-[#111111] rounded-xl p-3.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-[#0A6860] mb-1">Topik Pembentangan</div>
+                    <p id="bioTopik" class="text-sm font-bold text-[#111111]"></p>
+                </div>
+                <button type="button" onclick="tutupModal('modalBio')" class="w-full bg-[#111111] text-[#F8D43C] font-bold text-sm py-3 rounded-xl cursor-pointer hover:bg-zinc-800">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- MODAL 3: PETA / UJI AKSES RINGKAS                      -->
+    <!-- ====================================================== -->
+    <div id="modalInfo" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+        <div class="bg-white border-4 border-[#111111] shadow-[8px_8px_0_#111] rounded-3xl w-full max-w-md overflow-hidden">
+            <div class="bg-[#111111] px-5 py-4 flex items-center justify-between">
+                <h3 id="infoTajuk" class="font-poster text-[#F8D43C] text-xl uppercase tracking-wide"></h3>
+                <button type="button" onclick="tutupModal('modalInfo')" class="w-8 h-8 rounded-full bg-white text-[#111111] font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="infoKandungan" class="p-5 text-sm text-zinc-700 font-medium space-y-3"></div>
+            <div class="px-5 pb-5">
+                <button type="button" onclick="tutupModal('modalInfo')" class="w-full bg-[#E05130] text-white font-bold py-2.5 rounded-xl btn-brutal cursor-pointer">
+                    Faham
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFIKASI TOAST -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-[#111111] text-[#F8D43C] border-2 border-[#F8D43C] px-5 py-2.5 rounded-full text-sm font-bold shadow-lg opacity-0 pointer-events-none -translate-y-4">
+        Mesej notifikasi
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- SKRIP INTERAKTIF (JAVASCRIPT)                          -->
+    <!-- ====================================================== -->
+    <script>
+        // Data Atur Cara
+        const dataAturCara = [
+            {
+                id: 1,
+                kategori: 'pagi',
+                masa: '8.30 – 9.00 Pagi',
+                tajuk: 'Pendaftaran & Sarapan Pagi',
+                ringkas: 'Pengesahan kehadiran peserta bersemuka & semakan akses bilik maya.',
+                detail: 'Peserta bersemuka akan menerima tag nama serta nota ringkas bengkel di lobi DKU. Sarapan pagi disediakan secara percuma.',
+                warnaIkon: '#0A6860',
+                ikon: '<path d="M12 8v4l3 2" stroke-linecap="round"/><circle cx="12" cy="12" r="9"/>'
+            },
+            {
+                id: 2,
+                kategori: 'pagi',
+                masa: '9.00 – 10.30 Pagi',
+                tajuk: 'Asas HTML5 & Struktur Web Moden',
+                ringkas: 'Membina kerangka halaman web yang kemas, semantik dan mesra SEO.',
+                detail: 'Penceramah: Ts. Amirul Hakim. Pelajar akan belajar susunan tag semantik seperti header, main, section dan footer untuk memudahkan pembacaan kod.',
+                warnaIkon: '#E05130',
+                ikon: '<path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12" stroke-linecap="round" stroke-linejoin="round"/>'
+            },
+            {
+                id: 3,
+                kategori: 'bengkel',
+                masa: '10.45 Pagi – 12.30 Tgh',
+                tajuk: 'Bengkel CSS Responsif (Flexbox & Grid)',
+                ringkas: 'Latihan praktikal menyusun laman web supaya cantik di telefon dan komputer.',
+                detail: 'Peserta digalakkan membawa komputer riba. Kita akan membina satu kad profil dan galeri responsif menggunakan CSS moden.',
+                warnaIkon: '#2f9e44',
+                ikon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>'
+            },
+            {
+                id: 4,
+                kategori: 'petang',
+                masa: '2.00 – 3.30 Petang',
+                tajuk: 'Interaktiviti Web dengan JavaScript',
+                ringkas: 'Membuat butang, modal dan pengesahan borang berfungsi tanpa memuat semula halaman.',
+                detail: 'Penceramah: En. Hafiz Rahman. Sesuai untuk pelajar yang sedang merancang projek tahun akhir (FYP) berasaskan web.',
+                warnaIkon: '#0A6860',
+                ikon: '<path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" stroke-linejoin="round"/>'
+            },
+            {
+                id: 5,
+                kategori: 'bengkel',
+                masa: '3.30 – 4.30 Petang',
+                tajuk: 'Klinik Projek Diploma & Soal Jawab',
+                ringkas: 'Semakan idea laman web, tips UI/UX dan penyampaian E-Sijil.',
+                detail: 'Peluang bertanya terus kepada semua penceramah mengenai kerjaya pembangun web, latihan industri (LI) dan portfolio GitHub.',
+                warnaIkon: '#E05130',
+                ikon: '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke-linejoin="round"/>'
+            }
+        ];
+
+        // Data Penceramah
+        const dataPenceramah = [
+            {
+                id: 'ah',
+                singkatan: 'AH',
+                nama: 'Ts. Amirul Hakim',
+                jawatan: 'Jurutera Web Kanan',
+                kepakaran: 'HTML5, Seni Bina Frontend',
+                warna: '#0A6860',
+                bio: 'Berpengalaman lebih 9 tahun membangunkan aplikasi web skala besar untuk sektor swasta dan kerajaan. Aktif memberi ceramah kerjaya kepada pelajar IPT.',
+                topik: 'Asas HTML5 & Struktur Web Moden'
+            },
+            {
+                id: 'ni',
+                singkatan: 'NI',
+                nama: 'Pn. Nurul Izzah',
+                jawatan: 'Pereka UI/UX',
+                kepakaran: 'Reka Bentuk Responsif, Aksesibiliti',
+                warna: '#E05130',
+                bio: 'Pakar reka bentuk antara muka yang mengutamakan pengalaman pengguna telefon pintar. Pernah mengetuai reka bentuk semula beberapa portal pendidikan.',
+                topik: 'Bengkel CSS Responsif & Tips UI/UX'
+            },
+            {
+                id: 'hr',
+                singkatan: 'HR',
+                nama: 'En. Hafiz Rahman',
+                jawatan: 'Pensyarah & Pembangun Full-Stack',
+                kepakaran: 'JavaScript, Projek FYP Diploma',
+                warna: '#2f9e44',
+                bio: 'Pensyarah kanan bidang Sains Komputer yang membimbing lebih 60 projek tahun akhir pelajar diploma dalam pembangunan web dan pangkalan data.',
+                topik: 'Interaktiviti Web dengan JavaScript'
+            }
+        ];
+
+        // Simpanan pendaftaran terkini
+        let dataTiketAktif = null;
+
+        // Mulakan paparan apabila halaman siap dimuatkan
+        window.addEventListener('DOMContentLoaded', () => {
+            paparAturCara('semua');
+            paparPenceramah();
+            semakSimpananLocalStorage();
+        });
+
+        // 1. Fungsi Papar & Tapis Atur Cara
+        function paparAturCara(kategori) {
+            const bekas = document.getElementById('senaraiAturCara');
+            const tapis = kategori === 'semua'
+                ? dataAturCara
+                : dataAturCara.filter(item => item.kategori === kategori);
+
+            bekas.innerHTML = tapis.map(item => `
+                <article class="kad-brutal rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-start gap-3.5 sm:gap-4">
+                        <div class="w-11 h-11 rounded-full text-white border-2 border-[#111111] flex items-center justify-center shrink-0 mt-0.5" style="background-color: ${item.warnaIkon}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                ${item.ikon}
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="text-xs font-extrabold bg-[#111111] text-[#F8D43C] px-2.5 py-0.5 rounded-md">${item.masa}</span>
+                                <span class="text-[11px] font-bold uppercase text-zinc-500">${item.kategori}</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-[#111111]">${item.tajuk}</h3>
+                            <p class="text-sm text-zinc-700 font-medium mt-0.5">${item.ringkas}</p>
+
+                            <button type="button" onclick="togolDetail(${item.id})" class="mt-2.5 inline-flex items-center gap-1 text-xs font-extrabold text-[#0A6860] hover:underline cursor-pointer">
+                                <span id="labelDetail-${item.id}">Lihat Detail</span>
+                                <svg id="ikonDetail-${item.id}" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+
+                            <div id="panelDetail-${item.id}" class="detail-panel max-h-0 opacity-0">
+                                <div class="mt-3 pt-3 border-t-2 border-dashed border-zinc-300 text-xs sm:text-sm text-zinc-800 font-medium bg-[#F8D43C]/25 p-3 rounded-xl">
+                                    ${item.detail}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function tapisAturCara(kategori, btnKlik) {
+            document.querySelectorAll('.btn-penapis').forEach(btn => btn.classList.remove('btn-penapis-aktif'));
+            btnKlik.classList.add('btn-penapis-aktif');
+            paparAturCara(kategori);
+        }
+
+        function togolDetail(id) {
+            const panel = document.getElementById(`panelDetail-${id}`);
+            const label = document.getElementById(`labelDetail-${id}`);
+            const ikon = document.getElementById(`ikonDetail-${id}`);
+            const terbuka = panel.classList.contains('max-h-40');
+
+            if (terbuka) {
+                panel.classList.remove('max-h-40', 'opacity-100');
+                panel.classList.add('max-h-0', 'opacity-0');
+                label.textContent = 'Lihat Detail';
+                ikon.style.transform = 'rotate(0deg)';
+            } else {
+                panel.classList.remove('max-h-0', 'opacity-0');
+                panel.classList.add('max-h-40', 'opacity-100');
+                label.textContent = 'Tutup Detail';
+                ikon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // 2. Fungsi Papar Penceramah & Modal Bio
+        function paparPenceramah() {
+            const bekas = document.getElementById('senaraiPenceramah');
+            bekas.innerHTML = dataPenceramah.map(p => `
+                <article class="kad-brutal rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl text-white border-2 border-[#111111] font-poster text-2xl font-bold flex items-center justify-center mb-3 shadow-[3px_3px_0_#111]" style="background-color: ${p.warna}">
+                            ${p.singkatan}
+                        </div>
+                        <h3 class="text-lg font-extrabold text-[#111111]">${p.nama}</h3>
+                        <p class="text-sm font-bold text-[#0A6860]">${p.jawatan}</p>
+                        <p class="text-xs font-medium text-zinc-600 mt-1.5">Kepakaran: ${p.kepakaran}</p>
+                    </div>
+                    <button type="button" onclick="bukaBio('${p.id}')" class="w-full bg-[#F8D43C] hover:bg-yellow-300 text-[#111111] font-extrabold text-sm py-2.5 rounded-xl btn-brutal cursor-pointer">
+                        Lihat Bio
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        function bukaBio(id) {
+            const p = dataPenceramah.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('bioAvatar').textContent = p.singkatan;
+            document.getElementById('bioNama').textContent = p.nama;
+            document.getElementById('bioJawatan').textContent = p.jawatan;
+            document.getElementById('bioTeks').textContent = p.bio;
+            document.getElementById('bioTopik').textContent = p.topik;
+            bukaModal('modalBio');
+        }
+
+        // 3. Fungsi Modal Umum
+        function bukaModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function tutupModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // 4. Fungsi Pendaftaran & LocalStorage
+        function bukaModalDaftar() {
+            if (dataTiketAktif) {
+                tunjukPaparanTiket(dataTiketAktif);
+            } else {
+                document.getElementById('borangDaftar').classList.remove('hidden');
+                document.getElementById('paparanTiket').classList.add('hidden');
+            }
+            bukaModal('modalDaftar');
+        }
+
+        function bukaTiketTersimpan() {
+            if (dataTiketAktif) {
+                tunjukPaparanTiket(dataTiketAktif);
+                bukaModal('modalDaftar');
+            }
+        }
+
+        function semakSimpananLocalStorage() {
+            try {
+                const simpan = localStorage.getItem('tiket_seminar_web_2026');
+                if (simpan) {
+                    dataTiketAktif = JSON.parse(simpan);
+                    document.getElementById('btnSemakTiketNav').classList.remove('hidden');
+                }
+            } catch (e) {
+                console.error('Gagal membaca localStorage:', e);
+            }
+        }
+
+        function janaRujukanUnik() {
+            const angka = Math.floor(1000 + Math.random() * 9000);
+            return `WEB-2026-${angka}`;
+        }
+
+        function hantarPendaftaran(event) {
+            event.preventDefault();
+            const nama = document.getElementById('namaPenuh').value.trim();
+            const matrik = document.getElementById('noMatrik').value.trim().toUpperCase();
+            const telefon = document.getElementById('noTelefon').value.trim();
+            const emel = document.getElementById('emel').value.trim();
+            const kehadiran = document.querySelector('input[name="kehadiran"]:checked').value;
+
+            if (!nama || !matrik || !telefon || !emel) {
+                tunjukToast('Sila lengkapkan semua ruangan wajib.');
+                return;
+            }
+
+            dataTiketAktif = {
+                rujukan: janaRujukanUnik(),
+                nama,
+                matrik,
+                telefon,
+                emel,
+                kehadiran,
+                masaDaftar: new Date().toLocaleString('ms-MY')
+            };
+
+            try {
+                localStorage.setItem('tiket_seminar_web_2026', JSON.stringify(dataTiketAktif));
+            } catch (e) {
+                console.error('Gagal menyimpan ke localStorage:', e);
+            }
+
+            document.getElementById('btnSemakTiketNav').classList.remove('hidden');
+            tunjukPaparanTiket(dataTiketAktif);
+            tunjukToast('Pendaftaran berjaya! Tiket anda telah dijana.');
+        }
+
+        function tunjukPaparanTiket(data) {
+            document.getElementById('tiketRujukan').textContent = data.rujukan;
+            document.getElementById('tiketNama').textContent = data.nama;
+            document.getElementById('tiketMatrik').textContent = data.matrik;
+            document.getElementById('tiketEmel').textContent = data.emel;
+            document.getElementById('tiketTelefon').textContent = data.telefon;
+            document.getElementById('tiketKehadiran').textContent = data.kehadiran;
+
+            document.getElementById('borangDaftar').classList.add('hidden');
+            document.getElementById('paparanTiket').classList.remove('hidden');
+        }
+
+        function resetBorang() {
+            document.getElementById('borangDaftar').reset();
+            document.getElementById('borangDaftar').classList.remove('hidden');
+            document.getElementById('paparanTiket').classList.add('hidden');
+        }
+
+        function muatTurunRingkasan() {
+            if (!dataTiketAktif) return;
+            const kandungan = `TIKET SEMINAR PEMBANGUNAN WEB (EDISI DIPLOMA 2026)
+===================================================
+No. Rujukan : ${dataTiketAktif.rujukan}
+Nama        : ${dataTiketAktif.nama}
+No. Matrik  : ${dataTiketAktif.matrik}
+Emel        : ${dataTiketAktif.emel}
+No. Telefon : ${dataTiketAktif.telefon}
+Kehadiran   : ${dataTiketAktif.kehadiran}
+Tarikh      : Sabtu, 8.30 Pagi
+Lokasi      : Dewan Kuliah Utama (DKU) / Google Meet
+Pautan      : https://meet.google.com/web-dip-2026
+===================================================
+Sila tunjukkan tiket ini semasa pendaftaran.`;
+
+            const blob = new Blob([kandungan], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Tiket-${dataTiketAktif.rujukan}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            tunjukToast('Ringkasan tiket sedang dimuat turun!');
+        }
+
+        // 5. Fungsi Salin Teks, Peta & Uji Akses
+        function salinTeks(teks, mesej) {
+            const temp = document.createElement('textarea');
+            temp.value = teks;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                tunjukToast(mesej);
+            } catch (e) {
+                tunjukToast('Gagal menyalin. Sila salin secara manual.');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function paparPeta() {
+            document.getElementById('infoTajuk').textContent = 'Peta Lokasi Dewan';
+            document.getElementById('infoKandungan').innerHTML = `
+                <div class="bg-[#0A6860]/10 border-2 border-[#0A6860] rounded-2xl p-4 text-center">
+                    <svg viewBox="0 0 220 110" class="w-full max-w-[240px] mx-auto mb-2" fill="none">
+                        <rect width="220" height="110" rx="12" fill="#e8f5f3" stroke="#111111" stroke-width="2.5"/>
+                        <path d="M0 75 Q90 60 220 82" stroke="#111111" stroke-width="8"/>
+                        <path d="M110 0 V110" stroke="#111111" stroke-width="6"/>
+                        <rect x="130" y="20" width="58" height="36" rx="6" fill="#F8D43C" stroke="#111111" stroke-width="2.5"/>
+                        <text x="159" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#111111">DKU</text>
+                        <circle cx="159" cy="18" r="7" fill="#E05130" stroke="#111111" stroke-width="2"/>
+                    </svg>
+                    <p class="font-bold text-[#111111]">Dewan Kuliah Utama (Blok B, Aras 1)</p>
+                    <p class="text-xs text-zinc-600 mt-1">Berhampiran parkir pelajar Pintu Utama &amp; kafe.</p>
+                </div>
+            `;
+            bukaModal('modalInfo');
+        }
+
+        function ujiAkses() {
+            document.getElementById('infoTajuk').textContent = 'Semakan Akses Dalam Talian';
+            document.getElementById('infoKandungan').innerHTML = `
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between bg-green-50 border-2 border-green-600 rounded-xl p-3">
+                        <span class="font-bold text-green-900">Pelayar Web Disokong</span>
+                        <span class="text-xs font-extrabold bg-green-600 text-white px-2 py-0.5 rounded-full">LULUS</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-green-50 border-2 border-green-600 rounded-xl p-3">
+                        <span class="font-bold text-green-900">Status Sambungan</span>
+                        <span class="text-xs font-extrabold bg-green-600 text-white px-2 py-0.5 rounded-full">AKTIF</span>
+                    </div>
+                    <p class="text-xs text-zinc-600 pt-1">Peranti anda sedia untuk menyertai sesi Google Meet pada hari seminar. Pastikan mikrofon dimatikan semasa sesi penerangan.</p>
+                </div>
+            `;
+            bukaModal('modalInfo');
+        }
+
+        // 6. Notifikasi Toast & Kembali ke Atas
+        let timerToast;
+        function tunjukToast(mesej) {
+            const toast = document.getElementById('toast');
+            toast.textContent = mesej;
+            toast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(timerToast);
+            timerToast = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        function kembaliKeAtas() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
